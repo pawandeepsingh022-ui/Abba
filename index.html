@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Abba ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Georgia', serif;
+            text-align: center;
+        }
+
+        #container {
+            background: white;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.15);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        .couple-photo {
+            width: 100%;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 3px solid #ff4d6d;
+        }
+
+        h1 { color: #d63384; font-size: 1.5rem; margin-bottom: 20px; }
+
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #9e9e9e; color: white; position: relative; }
+
+        #romantic-note {
+            font-style: italic;
+            color: #444;
+            line-height: 1.6;
+            margin: 15px 0;
+            padding: 15px;
+            background: #fffafa;
+            border-radius: 10px;
+            border-top: 2px solid #ff4d6d;
+            border-bottom: 2px solid #ff4d6d;
+        }
+
+        /* Love Slider Styling */
+        .slider-container {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed #ff4d6d;
+        }
+
+        input[type=range] {
+            width: 100%;
+            cursor: pointer;
+            accent-color: #ff4d6d;
+        }
+
+        #loveDisplay {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #d63384;
+            margin-top: 10px;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="container">
+        <div id="proposal-stage">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500" alt="Couple" class="couple-photo">
+            <h1>Abba, will you be my Valentine? ❤️</h1>
+            <div class="btn-wrapper">
+                <button id="yesBtn">Yes!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="success-stage" class="hidden">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXN6NmN6bm14YnF4ZzR5bm14YnF4ZzR5bm14YnF4ZzR5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/iCVz2SSs1fM6EBtcCo/giphy.gif" style="width:100px;">
+            <h1>I Love You, Abba! 🥰</h1>
+            <div id="romantic-note">
+                "Abba, looking back at the <b>past 10 years</b>, I am so grateful for your support. You've been my rock. I promise to love you infinitely."
+            </div>
+
+            <div class="slider-container">
+                <h3>How much do you love me?</h3>
+                <input type="range" id="loveSlider" min="0" max="100" value="50">
+                <div id="loveDisplay">Slide to show me! 💖</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const proposalStage = document.getElementById('proposal-stage');
+        const successStage = document.getElementById('success-stage');
+        const bgMusic = document.getElementById('bgMusic');
+        const slider = document.getElementById('loveSlider');
+        const display = document.getElementById('loveDisplay');
+
+        // Teleport "No" Button logic
+        const moveNo = () => {
+            noBtn.style.position = 'fixed';
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        };
+
+        noBtn.addEventListener('mouseover', moveNo);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNo(); });
+
+        // Yes Button click logic
+        yesBtn.addEventListener('click', () => {
+            bgMusic.play().catch(e => console.log("Music play blocked"));
+            proposalStage.classList.add('hidden');
+            successStage.classList.remove('hidden');
+            noBtn.classList.add('hidden');
+
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        });
+
+        // Love Slider logic
+        slider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            if (val < 30) {
+                display.innerText = "Only this much? 🥺";
+            } else if (val < 70) {
+                display.innerText = "I love you too! 😊❤️";
+            } else if (val < 100) {
+                display.innerText = "To the moon and back! 🚀💞";
+            } else {
+                display.innerText = "INFINTY AND BEYOND! ♾️✨";
+                confetti({ particleCount: 50, spread: 50 });
+            }
+        });
+    </script>
+</body>
+</html>
