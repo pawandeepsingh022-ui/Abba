@@ -15,6 +15,7 @@
             background-color: #fff0f3;
             font-family: 'Georgia', serif;
             text-align: center;
+            overflow-x: hidden;
         }
 
         #container {
@@ -50,6 +51,7 @@
             border: none;
             border-radius: 50px;
             cursor: pointer;
+            transition: background 0.3s;
         }
 
         #yesBtn { background-color: #ff4d6d; color: white; }
@@ -67,25 +69,14 @@
             border-bottom: 2px solid #ff4d6d;
         }
 
-        /* Love Slider Styling */
         .slider-container {
             margin-top: 25px;
             padding-top: 20px;
             border-top: 1px dashed #ff4d6d;
         }
 
-        input[type=range] {
-            width: 100%;
-            cursor: pointer;
-            accent-color: #ff4d6d;
-        }
-
-        #loveDisplay {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #d63384;
-            margin-top: 10px;
-        }
+        input[type=range] { width: 100%; accent-color: #ff4d6d; }
+        #loveDisplay { font-size: 1.2rem; font-weight: bold; color: #d63384; margin-top: 10px; }
 
         .hidden { display: none !important; }
     </style>
@@ -93,7 +84,7 @@
 <body>
 
     <audio id="bgMusic" loop>
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
     </audio>
 
     <div id="container">
@@ -130,8 +121,9 @@
         const slider = document.getElementById('loveSlider');
         const display = document.getElementById('loveDisplay');
 
-        // Teleport "No" Button logic
-        const moveNo = () => {
+        // Teleport "No" Button
+        const moveNo = (e) => {
+            e.preventDefault();
             noBtn.style.position = 'fixed';
             const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
             const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
@@ -140,11 +132,11 @@
         };
 
         noBtn.addEventListener('mouseover', moveNo);
-        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNo(); });
+        noBtn.addEventListener('touchstart', moveNo);
 
-        // Yes Button click logic
+        // Yes Button click
         yesBtn.addEventListener('click', () => {
-            bgMusic.play().catch(e => console.log("Music play blocked"));
+            bgMusic.play().catch(e => console.log("User interaction required for audio"));
             proposalStage.classList.add('hidden');
             successStage.classList.remove('hidden');
             noBtn.classList.add('hidden');
@@ -152,18 +144,15 @@
             confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
         });
 
-        // Love Slider logic
+        // Love Slider
         slider.addEventListener('input', (e) => {
             const val = e.target.value;
-            if (val < 30) {
-                display.innerText = "Only this much? 🥺";
-            } else if (val < 70) {
-                display.innerText = "I love you too! 😊❤️";
-            } else if (val < 100) {
-                display.innerText = "To the moon and back! 🚀💞";
-            } else {
-                display.innerText = "INFINTY AND BEYOND! ♾️✨";
-                confetti({ particleCount: 50, spread: 50 });
+            if (val < 30) display.innerText = "Only this much? 🥺";
+            else if (val < 70) display.innerText = "I love you too! 😊❤️";
+            else if (val < 100) display.innerText = "To the moon and back! 🚀💞";
+            else {
+                display.innerText = "INFINITY AND BEYOND! ♾️✨";
+                confetti({ particleCount: 20, spread: 50 });
             }
         });
     </script>
